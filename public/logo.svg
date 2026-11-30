@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 56" fill="none">
+  <!-- Dark amber rounded square icon (matches icon.svg bg) -->
+  <rect x="0" y="4" width="48" height="48" rx="10" fill="#431407"/>
+  <text x="24" y="37" font-size="29" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif">🦊</text>
+  <!-- Wordmark -->
+  <text x="64" y="37" font-size="26" font-weight="700" font-family="system-ui, -apple-system, sans-serif" fill="#c2410c" letter-spacing="-0.5">BucketFox</text>
+</svg>

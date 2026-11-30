@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: bucketfox
+    runtime: node
+    region: singapore   # change to your preferred region
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        generateValue: false
