@@ -6,7 +6,7 @@ export async function POST(req: NextRequest) {
   try {
     const creds = parseCreds(req.headers.get("X-Webdav-Creds"));
     const { path } = await req.json() as { path: string };
-    const client = getClient(creds);
+    const client = await getClient(creds);
     await client.createDirectory(path);
     return NextResponse.json({ ok: true });
   } catch (err) {

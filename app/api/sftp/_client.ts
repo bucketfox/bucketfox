@@ -1,6 +1,7 @@
 // Shared SFTP helper used by all /api/sftp/* routes (Node.js runtime only).
 import SftpClient from "ssh2-sftp-client";
 import path from "path";
+import { resolveSafeHost } from "../_netguard";
 
 export type SftpCreds = {
   host: string;
@@ -12,10 +13,12 @@ export type SftpCreds = {
 };
 
 export async function withSftp<T>(creds: SftpCreds, fn: (sftp: SftpClient) => Promise<T>): Promise<T> {
+  // Resolve and check first, then connect to that exact IP (blocks internal addresses).
+  const host = await resolveSafeHost(String(creds.host ?? ""));
   const sftp = new SftpClient();
   try {
     await sftp.connect({
-      host: creds.host,
+      host,
       port: creds.port ?? 22,
       username: creds.username,
       password: creds.password || undefined,

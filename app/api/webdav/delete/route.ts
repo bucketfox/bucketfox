@@ -6,7 +6,7 @@ export async function POST(req: NextRequest) {
   try {
     const creds = parseCreds(req.headers.get("X-Webdav-Creds"));
     const { paths } = await req.json() as { paths: string[] };
-    const client = getClient(creds);
+    const client = await getClient(creds);
     for (const p of paths) {
       await client.deleteFile(p);
     }

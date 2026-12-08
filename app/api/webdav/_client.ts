@@ -1,5 +1,6 @@
 import { createClient } from "webdav";
 import type { WebDAVClient } from "webdav";
+import { assertSafeUrl, guardedHttpAgent, guardedHttpsAgent } from "../_netguard";
 
 export interface WebDavCreds {
   url: string;
@@ -13,10 +14,17 @@ export function parseCreds(header: string | null): WebDavCreds {
   return JSON.parse(Buffer.from(header, "base64").toString("utf8")) as WebDavCreds;
 }
 
-export function getClient(creds: WebDavCreds): WebDAVClient {
-  return createClient(creds.url, {
+/**
+ * Checks the URL, then uses HTTP agents that re-check every connection the client makes,
+ * so redirects or DNS changes cannot reach internal addresses.
+ */
+export async function getClient(creds: WebDavCreds): Promise<WebDAVClient> {
+  const url = await assertSafeUrl(String(creds.url ?? ""));
+  return createClient(url.toString(), {
     username: creds.username,
     password: creds.password,
+    httpAgent: guardedHttpAgent,
+    httpsAgent: guardedHttpsAgent,
   });
 }
 

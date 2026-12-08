@@ -6,7 +6,7 @@ export async function POST(req: NextRequest) {
   try {
     const creds = parseCreds(req.headers.get("X-Webdav-Creds"));
     const { path } = await req.json() as { path: string };
-    const client = getClient(creds);
+    const client = await getClient(creds);
     const bytes = await client.getFileContents(path) as Buffer;
     return new NextResponse(new Uint8Array(bytes), {
       headers: { "Content-Type": "application/octet-stream" },

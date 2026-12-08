@@ -10,7 +10,7 @@ export async function POST(req: NextRequest) {
     const file = formData.get("file") as File;
     if (!file || !path) return NextResponse.json({ error: "Missing file or path" }, { status: 400 });
     const buffer = Buffer.from(await file.arrayBuffer());
-    const client = getClient(creds);
+    const client = await getClient(creds);
     await client.putFileContents(path, buffer, { overwrite: true });
     return NextResponse.json({ ok: true });
   } catch (err) {

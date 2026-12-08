@@ -1,4 +1,6 @@
+import net from "node:net";
 import { Client } from "basic-ftp";
+import { resolveSafeHost } from "../_netguard";
 
 export interface FtpCreds {
   host: string;
@@ -15,16 +17,20 @@ export function parseCreds(header: string | null): FtpCreds {
 }
 
 export async function withFtp<T>(creds: FtpCreds, fn: (client: Client) => Promise<T>): Promise<T> {
+  // Resolve and check first, then connect to that exact IP (blocks internal addresses).
+  const name = String(creds.host ?? "").trim();
+  const host = await resolveSafeHost(name);
   const client = new Client();
   client.ftp.verbose = false;
   try {
     await client.access({
-      host: creds.host,
+      host,
       port: creds.port || 21,
       user: creds.username,
       password: creds.password,
       secure: creds.secure,
-      secureOptions: { rejectUnauthorized: false },
+      // Keep the hostname for TLS (SNI) even though we connect by IP.
+      secureOptions: { rejectUnauthorized: false, servername: net.isIP(name) ? undefined : name },
     });
     return await fn(client);
   } finally {

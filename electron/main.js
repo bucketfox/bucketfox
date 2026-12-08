@@ -20,6 +20,9 @@ function getFreePort() {
 }
 
 async function startNextServer() {
+  // The desktop app runs on the user's own machine, so reaching their LAN (a NAS, etc.)
+  // is expected. The SSRF guard in app/api/_netguard.ts is for hosted web deployments.
+  process.env.BUCKETFOX_ALLOW_PRIVATE_HOSTS = "true";
   serverPort = await getFreePort();
 
   // With asar:false, packaged app files live at resources/app/ as a real directory
