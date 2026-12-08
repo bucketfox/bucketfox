@@ -129,7 +129,10 @@
     "npmRebuild": false
   },
   "overrides": {
-    "nan": "^2.30.0"
+    "nan": "^2.30.0",
+    "webdav": {
+      "minimatch": "^11.0.12"
+    }
   },
   "author": {
     "name": "BucketFox",
