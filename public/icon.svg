@@ -1,5 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Dark amber bg so orange fox stands out -->
-  <rect width="512" height="512" rx="96" fill="#431407"/>
-  <text x="256" y="370" font-size="310" text-anchor="middle" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif">🦊</text>
+  <!-- Background -->
+  <rect width="512" height="512" rx="96" fill="#0a0a0a"/>
+
+  <!-- Ears (behind head) -->
+  <polygon points="100,205 142,48 215,175" fill="#E8820C"/>
+  <polygon points="412,205 370,48 297,175" fill="#E8820C"/>
+
+  <!-- Head -->
+  <circle cx="256" cy="292" r="172" fill="#E8820C"/>
+
+  <!-- Inner ears -->
+  <polygon points="120,190 152,82 206,165" fill="#FFAA80"/>
+  <polygon points="392,190 360,82 306,165" fill="#FFAA80"/>
+
+  <!-- White face patches (cheeks + muzzle) -->
+  <ellipse cx="192" cy="328" rx="64" ry="54" fill="#FFF3DC"/>
+  <ellipse cx="320" cy="328" rx="64" ry="54" fill="#FFF3DC"/>
+  <ellipse cx="256" cy="358" rx="60" ry="46" fill="#FFF3DC"/>
+
+  <!-- Eyes -->
+  <circle cx="200" cy="262" r="24" fill="#2D1A00"/>
+  <circle cx="312" cy="262" r="24" fill="#2D1A00"/>
+  <!-- Eye shine -->
+  <circle cx="210" cy="252" r="9" fill="#ffffff"/>
+  <circle cx="322" cy="252" r="9" fill="#ffffff"/>
+
+  <!-- Nose -->
+  <ellipse cx="256" cy="324" rx="20" ry="15" fill="#2D1A00"/>
+
+  <!-- Mouth -->
+  <path d="M 242,336 Q 256,348 270,336" stroke="#2D1A00" stroke-width="4" fill="none" stroke-linecap="round"/>
 </svg>
