@@ -48,7 +48,7 @@ Browse, upload, preview and share files across 6 storage providers — all from 
 - **Dark / light mode** — manual toggle + follows OS preference
 - **Desktop app** — Linux, macOS and Windows via Electron
 - **Security headers** — HSTS, CSP, X-Frame-Options on every response
-- **Rate limiting** — 30 req / IP / min on SFTP, WebDAV and FTP proxy routes
+- **Hardened server proxy** — blocks internal network addresses (SSRF), same-site only, rate limited (30 req / IP / min by default)
 
 ---
 
@@ -66,6 +66,17 @@ npm start          # Start the production server
 ```
 
 Deploy to **Vercel, Railway, Render** or any Node.js host. The `railway.json` and `render.yaml` files are included.
+
+### Server proxy security
+
+SFTP, WebDAV and FTP go through the app's own server. On a public deployment it is protected by default:
+
+- **No internal network access** — the proxy refuses private, loopback, link-local (cloud metadata) and other internal addresses, so your server can't be used to reach its own network. On a private self-hosted install where users need a NAS or other LAN host, set `BUCKETFOX_ALLOW_PRIVATE_HOSTS=true`. The desktop app already allows this.
+- **Same-site only** — other websites can't call the proxy. List extra origins in `BUCKETFOX_ALLOWED_ORIGINS`.
+- **Rate limited** — 30 requests per client IP per minute (`BUCKETFOX_RATE_LIMIT_PER_MIN`). Set `TRUSTED_PROXY_HOPS` to the number of reverse proxies in front of the app so the real client IP is used. The counter lives in memory, so on Vercel and other serverless or multi-instance hosts it applies per instance; use a single instance (Railway, Render, VPS) for a strict limit.
+- **FTPS certificates are verified** — users can opt in to self-signed certificates per connection.
+
+All settings are documented in [`.env.example`](.env.example).
 
 ---
 

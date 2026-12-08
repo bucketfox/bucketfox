@@ -270,6 +270,9 @@ export function ConnectForm({ onConnected }: { onConnected: (c: Connection) => v
                 <label>Password<input required type="password" value={ftp.password} onChange={(e) => setFtp((f) => ({ ...f, password: e.target.value }))} autoComplete="off" /></label>
                 <label className="span2">Base path <span className="muted">(root directory to browse)</span><input required value={ftp.basePath} onChange={(e) => setFtp((f) => ({ ...f, basePath: e.target.value }))} placeholder="/" autoComplete="off" spellCheck={false} /></label>
                 <label className="span2 check"><input type="checkbox" checked={ftp.secure} onChange={(e) => setFtp((f) => ({ ...f, secure: e.target.checked }))} /> Use FTPS (TLS/SSL encryption) <span className="muted">— recommended when available</span></label>
+                {ftp.secure && (
+                  <label className="span2 check"><input type="checkbox" checked={ftp.allowSelfSigned ?? false} onChange={(e) => setFtp((f) => ({ ...f, allowSelfSigned: e.target.checked }))} /> Allow self-signed certificate <span className="muted">— insecure: only for servers you control, the connection could be intercepted</span></label>
+                )}
               </div>
             </>
           )}

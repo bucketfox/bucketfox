@@ -2,6 +2,7 @@
   "name": "bucketfox",
   "version": "1.0.0",
   "description": "Multi-cloud storage browser \u2014 S3, Azure, GCP, SFTP, WebDAV, FTP",
+  "license": "MIT",
   "private": true,
   "main": "electron/main.js",
   "scripts": {
@@ -40,7 +41,7 @@
   "build": {
     "appId": "dev.bucketfox.app",
     "productName": "BucketFox",
-    "copyright": "Copyright \u00a9 2025 BucketFox",
+    "copyright": "Copyright \u00a9 2026 BucketFox",
     "directories": {
       "output": "dist-electron",
       "buildResources": "electron/icons"

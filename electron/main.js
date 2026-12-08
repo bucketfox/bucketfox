@@ -23,6 +23,8 @@ async function startNextServer() {
   // The desktop app runs on the user's own machine, so reaching their LAN (a NAS, etc.)
   // is expected. The SSRF guard in app/api/_netguard.ts is for hosted web deployments.
   process.env.BUCKETFOX_ALLOW_PRIVATE_HOSTS = "true";
+  // Single local user: no need to rate-limit the proxy routes.
+  process.env.BUCKETFOX_RATE_LIMIT_PER_MIN = "0";
   serverPort = await getFreePort();
 
   // With asar:false, packaged app files live at resources/app/ as a real directory

@@ -6,7 +6,7 @@ export class FtpProvider implements StorageProvider {
   readonly providerType = "ftp" as const;
   readonly containerName: string;
   readonly endpointLabel: string;
-  private creds: { host: string; port: number; username: string; password: string; secure: boolean; basePath: string };
+  private creds: { host: string; port: number; username: string; password: string; secure: boolean; allowSelfSigned: boolean; basePath: string };
 
   constructor(conn: FtpConnection) {
     this.containerName = conn.basePath || "/";
@@ -17,6 +17,7 @@ export class FtpProvider implements StorageProvider {
       username: conn.username,
       password: conn.password,
       secure: conn.secure ?? false,
+      allowSelfSigned: conn.allowSelfSigned ?? false,
       basePath: conn.basePath || "/",
     };
   }

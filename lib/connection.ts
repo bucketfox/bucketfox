@@ -1,4 +1,5 @@
-// Credentials never leave this browser (or the local Next.js server for SFTP).
+// S3, Azure and GCP credentials never leave this browser. SFTP, WebDAV and FTP
+// credentials are sent with each request to this app's own server proxy (not stored).
 // "remember" uses localStorage; otherwise sessionStorage (cleared on tab close).
 
 export type ProviderType = "s3" | "azure" | "gcp" | "sftp" | "webdav" | "ftp";
@@ -172,6 +173,8 @@ export type FtpConnection = {
   username: string;
   password: string;
   secure: boolean;
+  /** FTPS only: accept self-signed / invalid certificates (insecure, opt-in). */
+  allowSelfSigned?: boolean;
   basePath: string;
   remember: boolean;
   sessionTimeout?: number;

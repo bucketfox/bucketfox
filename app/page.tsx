@@ -10,7 +10,7 @@ export default function LandingPage() {
           <div className="hero-eyebrow">
             <span className="hero-pill">✓ Free &amp; open source</span>
             <span className="hero-pill">✓ No account needed</span>
-            <span className="hero-pill">✓ Credentials stay in your browser</span>
+            <span className="hero-pill">✓ Cloud keys stay in your browser</span>
           </div>
           <h1 className="hero-h1">
             One browser.<br />
@@ -19,7 +19,7 @@ export default function LandingPage() {
           <p className="hero-sub">
             Stop juggling cloud consoles. Manage files across{" "}
             <strong>AWS S3, Azure Blob, GCP, SFTP, WebDAV and FTP</strong>{" "}
-            from a single tab — free, no account, and your credentials
+            from a single tab — free, no account, and your S3, Azure and GCP credentials
             never touch our servers.
           </p>
           <div className="hero-cta">
@@ -144,7 +144,7 @@ export default function LandingPage() {
               <div className="step-num">2</div>
               <div className="step-body">
                 <h3 className="step-title">Enter credentials</h3>
-                <p className="step-desc">Paste your access key, SAS URL, HMAC pair, or server details. Credentials stay in your browser — never sent to us.</p>
+                <p className="step-desc">Paste your access key, SAS URL, HMAC pair, or server details. S3, Azure and GCP keys stay in your browser and are never sent to us. SFTP, WebDAV and FTP logins pass through our proxy for each request and are never stored.</p>
               </div>
             </div>
             <div className="step-line" />

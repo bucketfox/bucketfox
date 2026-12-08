@@ -6,7 +6,7 @@ import "./globals.css";
 const SITE_URL = "https://bucketfox.dev";
 const TITLE = "BucketFox — Free Cloud Storage Browser for S3, Azure, GCP & SFTP";
 const DESC =
-  "Browse, upload, and manage files across AWS S3, Azure Blob, Google Cloud, SFTP, WebDAV and FTP — free, no sign-up, credentials never leave your browser.";
+  "Browse, upload, and manage files across AWS S3, Azure Blob, Google Cloud, SFTP, WebDAV and FTP — free, no sign-up, and S3, Azure and GCP credentials never leave your browser.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -95,7 +95,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/faq" className="foot-link">FAQ</Link>
               <Link href="/privacy" className="foot-link">Privacy</Link>
             </div>
-            <span className="foot-tagline">🔒 Credentials stay in your browser — files go directly to your storage.</span>
+            <span className="foot-tagline">🔒 S3, Azure &amp; GCP keys stay in your browser — files go directly to your storage.</span>
             <span className="foot-providers">AWS S3 · Azure Blob · GCP · SFTP · WebDAV · FTP</span>
           </div>
         </footer>

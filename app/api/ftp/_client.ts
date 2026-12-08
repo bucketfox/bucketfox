@@ -8,6 +8,7 @@ export interface FtpCreds {
   username: string;
   password: string;
   secure: boolean;
+  allowSelfSigned?: boolean;
   basePath: string;
 }
 
@@ -29,8 +30,12 @@ export async function withFtp<T>(creds: FtpCreds, fn: (client: Client) => Promis
       user: creds.username,
       password: creds.password,
       secure: creds.secure,
-      // Keep the hostname for TLS (SNI) even though we connect by IP.
-      secureOptions: { rejectUnauthorized: false, servername: net.isIP(name) ? undefined : name },
+      secureOptions: {
+        // Verify the certificate unless the user explicitly opted in to self-signed.
+        rejectUnauthorized: creds.allowSelfSigned !== true,
+        // We connect by IP, so give TLS the hostname for SNI and certificate checks.
+        servername: net.isIP(name) ? undefined : name,
+      },
     });
     return await fn(client);
   } finally {
